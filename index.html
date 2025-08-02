@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate of Warriorship - Suhani Anand</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Crimson Text', serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Floating particles background */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+      50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+    }
+
+    .certificate-container {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      width: 100%;
+      perspective: 1000px;
+    }
+
+    .certificate {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+      border: 3px solid #gold;
+      border-image: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700) 1;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 
+        0 20px 60px rgba(0,0,0,0.15),
+        0 0 0 1px rgba(255,215,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+      position: relative;
+      overflow: hidden;
+      animation: certificateAppear 1.5s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes certificateAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.8) rotateY(10deg);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg);
+      }
+    }
+
+    /* Decorative corner elements */
+    .certificate::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, #ffd700, #ffed4e);
+      border-radius: 50%;
+      opacity: 0.1;
+    }
+
+    .certificate::after {
+      content: '';
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(45deg, #ffd700, #ffed4e);
+      border-radius: 50%;
+      opacity: 0.08;
+    }
+
+    .ornate-border {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      border: 2px solid transparent;
+      border-image: linear-gradient(45deg, 
+        transparent, #ffd700, transparent, #ffed4e, transparent, #ffd700, transparent) 1;
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .certificate-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2em;
+      font-weight: 700;
+      background: linear-gradient(45deg, #4a148c, #6a1b9a, #8e24aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.1); }
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8em;
+      color: #6a1b9a;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .recipient-name {
+      font-size: 2.2em;
+      font-weight: 600;
+      color: #4a148c;
+      margin: 20px 0;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      animation: nameHighlight 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes nameHighlight {
+      from { transform: scale(1); }
+      to { transform: scale(1.02); }
+    }
+
+    .content {
+      font-size: 1.2em;
+      line-height: 1.8;
+      color: #333;
+      text-align: justify;
+      margin-bottom: 30px;
+    }
+
+    .content p {
+      margin-bottom: 20px;
+      animation: fadeInUp 1s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .content p:nth-child(1) { animation-delay: 0.3s; }
+    .content p:nth-child(2) { animation-delay: 0.6s; }
+    .content p:nth-child(3) { animation-delay: 0.9s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .special-message {
+      background: linear-gradient(135deg, #f3e5f5 0%, #e8f5e8 100%);
+      border: none;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 30px 0;
+      position: relative;
+      box-shadow: 
+        0 10px 25px rgba(106, 27, 154, 0.1),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+      animation: messageGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes messageGlow {
+      from { box-shadow: 0 10px 25px rgba(106, 27, 154, 0.1), inset 0 1px 0 rgba(255,255,255,0.8); }
+      to { box-shadow: 0 15px 35px rgba(106, 27, 154, 0.2), inset 0 1px 0 rgba(255,255,255,0.9); }
+    }
+
+    .special-message::before {
+      content: '💜';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 1.5em;
+      background: white;
+      padding: 5px 10px;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .message-header {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4em;
+      color: #4a148c;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .quote {
+      font-style: italic;
+      font-size: 1.1em;
+      line-height: 1.7;
+      color: #444;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .quote::before {
+      content: '"';
+      position: absolute;
+      left: -5px;
+      top: -10px;
+      font-size: 3em;
+      color: #ab47bc;
+      opacity: 0.3;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 2px solid #f0f0f0;
+      position: relative;
+    }
+
+    .signature-line {
+      display: inline-block;
+      margin: 0 20px;
+      padding: 10px 20px;
+      background: linear-gradient(45deg, #ffd700, #ffed4e);
+      border-radius: 25px;
+      color: #4a148c;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+      animation: signatureShine 3s ease-in-out infinite;
+    }
+
+    @keyframes signatureShine {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.05); filter: brightness(1.1); }
+    }
+
+    .date {
+      margin-top: 15px;
+      font-size: 1.1em;
+      color: #666;
+      font-style: italic;
+    }
+
+    /* Interactive elements */
+    .certificate:hover {
+      transform: translateY(-5px);
+      box-shadow: 
+        0 25px 70px rgba(0,0,0,0.2),
+        0 0 0 1px rgba(255,215,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      transition: all 0.3s ease;
+    }
+
+    .achievement-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(45deg, #ffd700, #ffed4e);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2em;
+      animation: badgeRotate 10s linear infinite;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    }
+
+    @keyframes badgeRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .certificate {
+        padding: 25px;
+        margin: 10px;
+      }
+      
+      .certificate-title {
+        font-size: 2.5em;
+      }
+      
+      .recipient-name {
+        font-size: 1.8em;
+      }
+      
+      .content {
+        font-size: 1.1em;
+      }
+      
+      .achievement-badge {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5em;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+      }
+      
+      .certificate {
+        box-shadow: none;
+        animation: none;
+      }
+      
+      .particles {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  
+  <div class="certificate-container">
+    <div class="certificate">
+      <div class="ornate-border"></div>
+      <div class="achievement-badge">🏆</div>
+      
+      <div class="header">
+        <h1 class="certificate-title">Certificate of Warriorship</h1>
+        <h2 class="subtitle">This is to Honor and Celebrate</h2>
+        <div class="recipient-name">Ms. Suhani Anand</div>
+      </div>
+
+      <div class="content">
+        <p>This certificate proudly recognizes that <strong>Ms. Suhani Anand</strong> is a humble warrior who not only fights courageously for herself but also stands as a beacon of strength for others. The remarkable resilience she has demonstrated in overcoming her past challenges and the unwavering courage she shows in supporting those around her deserves the highest recognition.</p>
+
+        <p>This certification further acknowledges that <strong>Suhani Anand</strong> exemplifies the qualities of an extraordinary individual—one who is reliable beyond measure, open-minded in her approach to life, exceptionally talented in her pursuits, endlessly supportive of her peers, and remarkably resilient in the face of adversity. Regardless of the obstacles life presents, she approaches each challenge with determination, making optimal use of her time while gracefully managing life's complexities.</p>
+
+        <p>Not only is she pursuing excellence in her Diploma in Computer Science Engineering, but she also dedicates herself to helping friends in need, teaching others the invaluable skill of standing up for themselves and finding their inner strength.</p>
+      </div>
+
+      <div class="special-message">
+        <div class="message-header">A Personal Message from Vansh:</div>
+        <div class="quote">
+          All I can say is thank you for believing in me. This certificate may not provide any academic advantage, but it stands as a testament to your incredible spirit and a celebration of your achievements. No matter how many years pass and wherever destiny takes us, please visit this page whenever you feel down. Let it remind you that you are not just an ordinary person, but a true survivor and warrior.
+          <br><br>
+          You and I came here seeking knowledge, but we discovered something far more precious—a friendship that will endure a lifetime. Even though our paths may lead us in completely different directions, this certificate will always remain as a symbol of our friendship and your incredible strength. So I want to say thank you from the bottom of my heart, and please accept this small but heartfelt gift from me.
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="signature-line">
+          Gifted with Deep Admiration by Vansh Garg
+        </div>
+        <div class="date">
+          Presented on this 2nd day of August, 2025
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 50;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 6 + 's';
+        particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    // Add smooth scroll and interaction effects
+    document.addEventListener('DOMContentLoaded', function() {
+      createParticles();
+      
+      // Add click effect to certificate
+      const certificate = document.querySelector('.certificate');
+      certificate.addEventListener('click', function() {
+        this.style.transform = 'scale(1.02)';
+        setTimeout(() => {
+          this.style.transform = 'scale(1)';
+        }, 200);
+      });
+
+      // Add hover effect to signature
+      const signature = document.querySelector('.signature-line');
+      signature.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.1) rotate(2deg)';
+      });
+      
+      signature.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1) rotate(0deg)';
+      });
+    });
+
+    // Add print functionality
+    function printCertificate() {
+      window.print();
+    }
+
+    // Add keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.key === 'p') {
+        e.preventDefault();
+        printCertificate();
+      }
+    });
+  </script>
+</body>
+</html>
